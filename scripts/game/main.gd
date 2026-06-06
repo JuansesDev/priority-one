@@ -15,10 +15,22 @@ func _ready() -> void:
 	var character := ContentRegistry.get_character(RunState.character_id)
 	if character == null:
 		character = ContentRegistry.get_character(&"sysadmin")
+	if character == null:
+		push_error("[Main] No character found! ContentRegistry has %d characters. "
+			% ContentRegistry.characters.size()
+			+ "Check that data/characters/*.tres loaded.")
+		return
+	print("[Main] Starting run as '%s'. Player at %s." % [character.id, player.global_position])
 
 	RunState.start_run(character.id)
 	player.setup(character)
 	player.died.connect(_on_player_died)
+
+	# Make sure the player's camera is the active one (otherwise the view is
+	# centered on the world origin and the player ends up off-screen).
+	var cam := player.get_node_or_null("Camera2D")
+	if cam != null:
+		cam.make_current()
 
 	RunState.leveled_up.connect(_on_level_up)
 	RunState.run_ended.connect(_on_run_ended)

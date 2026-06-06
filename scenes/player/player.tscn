@@ -18,8 +18,8 @@ script = ExtResource("1")
 shape = SubResource("CircleShape2D_body")
 
 [node name="Visual" type="Polygon2D" parent="."]
-color = Color(0.3, 0.8, 0.5, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+color = Color(0.25, 0.95, 0.5, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
 
 [node name="WeaponSystem" type="Node2D" parent="."]
 script = ExtResource("2")

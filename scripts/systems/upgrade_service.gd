@@ -9,7 +9,10 @@ class_name UpgradeService
 extends RefCounted
 
 ## Layer B: fold every purchased permanent upgrade into the player's base stats.
-static func apply_permanent_stats(player: Player) -> void:
+## `player` is typed as Node (not Player) on purpose: it avoids a cyclic
+## class dependency (Player -> UpgradeService -> Player) that can stop every
+## script from compiling and leave you with a blank screen.
+static func apply_permanent_stats(player: Node) -> void:
 	for u in ContentRegistry.get_permanent_upgrades():
 		var level := MetaProgress.get_permanent_level(u.id)
 		if level <= 0:
@@ -26,7 +29,7 @@ static func apply_permanent_stats(player: Player) -> void:
 				pass  # Other permanent effects are handled outside the run.
 
 ## Layer A: apply a run card the moment the player picks it on level-up.
-static func apply_run_card(player: Player, card: UpgradeData) -> void:
+static func apply_run_card(player: Node, card: UpgradeData) -> void:
 	var ws := player.weapon_system
 	match card.effect:
 		UpgradeData.Effect.NEW_WEAPON:
@@ -54,7 +57,7 @@ static func apply_run_card(player: Player, card: UpgradeData) -> void:
 		_:
 			push_warning("[UpgradeService] Unhandled run card effect: %s" % card.effect)
 
-static func _apply_speed(player: Player, u: UpgradeData, level: int) -> void:
+static func _apply_speed(player: Node, u: UpgradeData, level: int) -> void:
 	if u.is_percent:
 		player.move_speed *= (1.0 + u.value * level)
 	else:

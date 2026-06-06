@@ -7,7 +7,7 @@ extends Node
 
 const EnemyScene := preload("res://scenes/enemies/enemy.tscn")
 
-@export var spawn_radius: float = 700.0
+@export var spawn_radius: float = 560.0
 @export var base_interval: float = 1.2
 @export var boss_at_seconds: float = 180.0
 
