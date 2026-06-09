@@ -22,9 +22,13 @@ var _cooldown: float = 0.0
 
 func equip(w: WeaponData) -> void:
 	if w == null:
+		push_warning("[WeaponSystem] equip(null): no weapon data found. "
+			+ "Check the character's starting_weapon_id matches a weapon .tres id.")
 		return
 	weapon = w
 	_cooldown = 0.0
+	print("[WeaponSystem] Equipped '%s' (dmg %.1f, rate %.1f, range %.0f)"
+		% [w.id, w.damage, w.fire_rate, w.range])
 
 func current_damage() -> float:
 	return (weapon.damage + damage_flat) * damage_mult * base_damage_mult
@@ -65,10 +69,11 @@ func _fire_nearest() -> void:
 
 func _spawn_projectile(direction: Vector2) -> void:
 	var p := ProjectileScene.instantiate()
-	p.global_position = global_position
 	p.setup(direction, weapon.projectile_speed, current_damage(), current_range())
-	# Add to the run scene so projectiles aren't carried with the player node.
+	# Add to the run scene first, THEN place it: global_position only works
+	# reliably once the node is inside the tree.
 	get_tree().current_scene.add_child(p)
+	p.global_position = global_position
 
 func _nearest_enemies(n: int) -> Array:
 	var enemies := get_tree().get_nodes_in_group("enemies")

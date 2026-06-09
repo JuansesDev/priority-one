@@ -10,14 +10,20 @@ signal died(enemy: Enemy)
 
 const XpPickupScene := preload("res://scenes/enemies/xp_pickup.tscn")
 
+## Hard cap so the GROW behavior (Memory Leak) can't grow to infinity.
+const MAX_GROWTH := 3.0
+## Safety cap so DUPLICATE (Ticket) can't exponentially fill the screen.
+const MAX_ENEMIES := 150
+
 var data: EnemyData
 var health: float
 var current_speed: float
 var _age: float = 0.0
+var _growth: float = 1.0
 var _player: Node2D
+var _touching_player: bool = false
 
 @onready var _sprite: Node2D = $Visual
-@onready var _hit_box: Area2D = $HitBox
 
 func setup(enemy_data: EnemyData, player: Node2D) -> void:
 	data = enemy_data
@@ -33,6 +39,9 @@ func _physics_process(delta: float) -> void:
 	var dir := (_player.global_position - global_position).normalized()
 	velocity = dir * current_speed
 	move_and_slide()
+	# Continuous contact damage while overlapping the player.
+	if _touching_player and _player.has_method("take_damage"):
+		_player.take_damage(data.contact_damage * _growth * delta)
 
 ## Dispatches to the behavior selected in data. Each branch is intentionally
 ## small; complex bosses get their own scene that extends this.
@@ -43,12 +52,11 @@ func _apply_behavior(delta: float) -> void:
 		EnemyData.Behavior.DUPLICATE:
 			if _age >= data.duplicate_after:
 				_age = 0.0  # reset so it duplicates periodically, not every frame
-				_spawn_duplicate()
+				_try_duplicate()
 		EnemyData.Behavior.GROW:
-			var factor := 1.0 + data.growth_per_second * delta
-			current_speed = data.move_speed  # speed stays; size/strength grows
-			health = min(health * factor, data.max_health * 10.0)
-			_sprite.scale *= factor
+			# Grow with age toward a hard cap (not compounding every frame).
+			_growth = clampf(1.0 + data.growth_per_second * _age, 1.0, MAX_GROWTH)
+			_sprite.scale = Vector2(_growth, _growth)
 		EnemyData.Behavior.HUNT:
 			current_speed = min(data.hunt_max_speed,
 				current_speed + data.hunt_acceleration * delta)
@@ -81,14 +89,21 @@ func _drop_xp() -> void:
 	pickup.value = 1
 	get_tree().current_scene.add_child(pickup)
 
-func _spawn_duplicate() -> void:
-	var copy := (load("res://scenes/enemies/enemy.tscn") as PackedScene).instantiate()
-	copy.global_position = global_position + Vector2(randf_range(-24, 24), randf_range(-24, 24))
+func _try_duplicate() -> void:
+	if get_tree().get_nodes_in_group("enemies").size() >= MAX_ENEMIES:
+		return
+	var scene := load("res://scenes/enemies/enemy.tscn") as PackedScene
+	var copy := scene.instantiate()
+	copy.global_position = global_position + Vector2(
+		randf_range(-24, 24), randf_range(-24, 24))
 	get_tree().current_scene.add_child(copy)
 	copy.setup(data, _player)
 
-## Contact damage to the player (connected from the HitBox in the scene).
+## Player contact tracking (connected from the HitBox in the scene).
 func _on_hit_box_body_entered(body: Node) -> void:
 	if body is Player:
-		# Apply once on touch; sustained damage is handled by the wave loop.
-		body.take_damage(data.contact_damage)
+		_touching_player = true
+
+func _on_hit_box_body_exited(body: Node) -> void:
+	if body is Player:
+		_touching_player = false

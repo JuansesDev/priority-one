@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/weapons/projectile.gd" id="1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
-radius = 6.0
+radius = 9.0
 
 [node name="Projectile" type="Area2D"]
 collision_layer = 4
@@ -14,5 +14,5 @@ script = ExtResource("1")
 shape = SubResource("CircleShape2D_1")
 
 [node name="Visual" type="Polygon2D" parent="."]
-color = Color(0.4, 0.85, 1, 1)
-polygon = PackedVector2Array(-5, -5, 5, -5, 5, 5, -5, 5)
+color = Color(0.7, 1, 1, 1)
+polygon = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)

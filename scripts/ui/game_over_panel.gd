@@ -14,5 +14,7 @@ func show_result(survived: float, earned: int) -> void:
 		total / 60, total % 60, earned]
 
 func _on_retry() -> void:
+	print("[GameOver] Retry pressed — reloading run.")
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	# Defer the reload: reloading the scene mid-input while paused can be racy.
+	get_tree().call_deferred("reload_current_scene")
