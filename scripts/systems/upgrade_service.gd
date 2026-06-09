@@ -30,7 +30,9 @@ static func apply_permanent_stats(player: Node) -> void:
 
 ## Layer A: apply a run card the moment the player picks it on level-up.
 static func apply_run_card(player: Node, card: UpgradeData) -> void:
-	var ws := player.weapon_system
+	# Untyped on purpose: `player` is a Node here (to avoid a cyclic class
+	# dependency), so the type of weapon_system can't be inferred with `:=`.
+	var ws = player.weapon_system
 	match card.effect:
 		UpgradeData.Effect.NEW_WEAPON:
 			ws.equip(ContentRegistry.get_weapon(card.value_id))
