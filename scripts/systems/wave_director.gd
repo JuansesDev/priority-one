@@ -8,7 +8,7 @@ extends Node
 const EnemyScene := preload("res://scenes/enemies/enemy.tscn")
 
 @export var spawn_radius: float = 560.0
-@export var base_interval: float = 1.2
+@export var base_interval: float = 0.9
 @export var boss_at_seconds: float = 180.0
 
 var _player: Node2D
@@ -32,14 +32,23 @@ func _physics_process(delta: float) -> void:
 		_spawn_boss()
 		_boss_spawned = true
 
-## Spawn interval shrinks as the run goes on (more pressure over time).
-func _current_interval() -> float:
-	var ramp := clampf(1.0 - RunState.elapsed / 300.0, 0.35, 1.0)
-	return base_interval * ramp
+## The single difficulty knob. Grows with BOTH elapsed time and player level,
+## so a player who levels fast also faces tougher waves (they can't out-scale
+## the run). ~1.0 at the very start.
+func _difficulty() -> float:
+	return 1.0 + RunState.elapsed / 45.0 + float(RunState.level - 1) * 0.3
 
-## How many enemies per batch grows slowly with time.
+## Multiplier applied to enemy health / damage at spawn, derived from difficulty.
+func _stat_scale() -> float:
+	return 1.0 + (_difficulty() - 1.0) * 0.6
+
+## Spawn interval shrinks as difficulty rises (more pressure over time/level).
+func _current_interval() -> float:
+	return maxf(0.25, base_interval / _difficulty())
+
+## How many enemies per batch grows with difficulty.
 func _batch_size() -> int:
-	return 2 + int(RunState.elapsed / 30.0)
+	return 1 + int(_difficulty())
 
 func _spawn_batch() -> void:
 	for i in _batch_size():
@@ -51,7 +60,7 @@ func _spawn_enemy(data: EnemyData) -> void:
 	var enemy := EnemyScene.instantiate()
 	enemy.global_position = _random_ring_position()
 	get_tree().current_scene.add_child(enemy)
-	enemy.setup(data, _player)
+	enemy.setup(data, _player, _stat_scale())
 
 func _spawn_boss() -> void:
 	var boss := ContentRegistry.get_enemy(&"ransomware")

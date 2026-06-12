@@ -14,7 +14,14 @@ enum Behavior {
 	GROW,       ## Chases; gets bigger/stronger the longer it lives (Memory Leak).
 	HUNT,       ## Chases and accelerates over time (Deadline).
 	BOSS,       ## Phase-based boss logic (Ransomware).
+	RANGED,     ## Keeps its distance and shoots projectiles (Phishing). Glass cannon.
 }
+
+## --- Archetype guideline (for balancing, GDD §6) ---
+## RANGED  -> has range + damage, so give it LOW health (glass cannon).
+## Bruiser -> melee with high contact_damage, MEDIUM health (MOBA fighter).
+## Tank    -> LOW contact_damage but HIGH health (lots of stamina).
+## Filler  -> low everything, arrives in swarms.
 
 @export var id: StringName = &""
 @export var display_name: String = "Unnamed"
@@ -51,3 +58,13 @@ enum Behavior {
 ## HUNT: extra speed gained per second, up to hunt_max_speed.
 @export var hunt_acceleration: float = 12.0
 @export var hunt_max_speed: float = 320.0
+
+## RANGED: distance at which it stops to shoot. It kites if you get closer
+## than ~60% of this.
+@export var attack_range: float = 280.0
+## RANGED: damage per projectile fired at the player.
+@export var projectile_damage: float = 6.0
+## RANGED: seconds between shots.
+@export var attack_cooldown: float = 1.5
+## RANGED: speed of the enemy's projectile in px/s.
+@export var projectile_speed: float = 320.0

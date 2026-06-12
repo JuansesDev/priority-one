@@ -28,8 +28,11 @@ func start_run(chosen_character: StringName) -> void:
 	active = true
 
 func xp_needed_for_next() -> int:
-	# Gentle quadratic curve; tune freely.
-	return 5 + (level - 1) * 4
+	# Steeper-than-linear curve: leveling gets progressively harder so the
+	# player can't out-scale the waves (GDD §4). Early levels are cheap (the
+	# first upgrades come fast), later ones demand real farming.
+	#   Lv1->2: 5   Lv2->3: 11   Lv3->4: 21   Lv5->6: 53   Lv10->11: ~203
+	return int(5 + (level - 1) * 4 + pow(level - 1, 2) * 2)
 
 func add_xp(amount: int) -> void:
 	if not active:

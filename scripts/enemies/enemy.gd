@@ -9,6 +9,7 @@ extends CharacterBody2D
 signal died(enemy: Enemy)
 
 const XpPickupScene := preload("res://scenes/enemies/xp_pickup.tscn")
+const EnemyProjectileScene := preload("res://scenes/enemies/enemy_projectile.tscn")
 
 ## Hard cap so the GROW behavior (Memory Leak) can't grow to infinity.
 const MAX_GROWTH := 3.0
@@ -20,32 +21,39 @@ var health: float
 var current_speed: float
 var _age: float = 0.0
 var _growth: float = 1.0
+## Difficulty multiplier applied at spawn time by the wave director: scales
+## health, contact damage and projectile damage so late-run enemies stay scary.
+var _stat_scale: float = 1.0
+var _attack_timer: float = 0.0
 var _player: Node2D
 var _touching_player: bool = false
 
 @onready var _sprite: Node2D = $Visual
 
-func setup(enemy_data: EnemyData, player: Node2D) -> void:
+func setup(enemy_data: EnemyData, player: Node2D, stat_scale: float = 1.0) -> void:
 	data = enemy_data
 	_player = player
-	health = enemy_data.max_health
+	_stat_scale = stat_scale
+	health = enemy_data.max_health * stat_scale
 	current_speed = enemy_data.move_speed
+	_attack_timer = enemy_data.attack_cooldown  # ranged: don't fire on spawn
 
 func _physics_process(delta: float) -> void:
 	if _player == null or not is_instance_valid(_player):
 		return
 	_age += delta
-	_apply_behavior(delta)
-	var dir := (_player.global_position - global_position).normalized()
-	velocity = dir * current_speed
+	# Default movement: chase the player. Behaviors may override velocity below.
+	var to_player := _player.global_position - global_position
+	velocity = to_player.normalized() * current_speed
+	_apply_behavior(delta, to_player)
 	move_and_slide()
 	# Continuous contact damage while overlapping the player.
 	if _touching_player and _player.has_method("take_damage"):
-		_player.take_damage(data.contact_damage * _growth * delta)
+		_player.take_damage(data.contact_damage * _growth * _stat_scale * delta)
 
 ## Dispatches to the behavior selected in data. Each branch is intentionally
 ## small; complex bosses get their own scene that extends this.
-func _apply_behavior(delta: float) -> void:
+func _apply_behavior(delta: float, to_player: Vector2) -> void:
 	match data.behavior:
 		EnemyData.Behavior.CHASE:
 			pass  # Plain pursuit; movement handled in _physics_process.
@@ -62,6 +70,30 @@ func _apply_behavior(delta: float) -> void:
 				current_speed + data.hunt_acceleration * delta)
 		EnemyData.Behavior.BOSS:
 			_boss_phase(delta)
+		EnemyData.Behavior.RANGED:
+			_ranged_behavior(delta, to_player)
+
+## RANGED: hold at firing distance, kite away if the player closes in, and
+## shoot on a cooldown. Glass cannon — pair this with low health in the data.
+func _ranged_behavior(delta: float, to_player: Vector2) -> void:
+	var dist := to_player.length()
+	var dir := to_player.normalized()
+	if dist < data.attack_range * 0.6:
+		velocity = -dir * current_speed   # too close: back away
+	elif dist <= data.attack_range:
+		velocity = Vector2.ZERO           # in range: hold position and shoot
+	# else: keep the default chase velocity to close the gap
+	_attack_timer -= delta
+	if dist <= data.attack_range and _attack_timer <= 0.0:
+		_fire_at_player(dir)
+		_attack_timer = data.attack_cooldown
+
+func _fire_at_player(dir: Vector2) -> void:
+	var p := EnemyProjectileScene.instantiate()
+	p.setup(dir, data.projectile_speed, data.projectile_damage * _stat_scale,
+		data.attack_range * 1.4)
+	get_tree().current_scene.add_child(p)
+	p.global_position = global_position
 
 func _boss_phase(_delta: float) -> void:
 	# TODO(contributors): Ransomware phases (lock part of the screen, etc.).
@@ -97,7 +129,7 @@ func _try_duplicate() -> void:
 	copy.global_position = global_position + Vector2(
 		randf_range(-24, 24), randf_range(-24, 24))
 	get_tree().current_scene.add_child(copy)
-	copy.setup(data, _player)
+	copy.setup(data, _player, _stat_scale)
 
 ## Player contact tracking (connected from the HitBox in the scene).
 func _on_hit_box_body_entered(body: Node) -> void:

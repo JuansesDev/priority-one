@@ -74,14 +74,28 @@ The Sysadmin is the neutral baseline the others are measured against, and the on
 Each enemy contributes a distinct **behavior**, not just a skin. That's what keeps the waves from feeling repetitive.
 
 ### MVP
-| Enemy | Type | Behavior |
+| Enemy | Archetype | Behavior |
 |-------|------|----------|
 | **Pop-up** | Filler | Slow, weak, arrives in swarms. |
 | **Ticket** | Filler+ | If you're slow to kill it, it duplicates. Punishes slowness. |
+| **Angry User** | Bruiser (melee) | Fast, high contact damage, medium health. A MOBA-fighter: hits hard, dies to focus. |
+| **Phishing** | Ranged (glass cannon) | Keeps its distance and shoots; tiny health. Forces you to chase it down. |
 | **Memory Leak** | Special | Grows and gets stronger the longer it lives. Rewards prioritizing it. |
 | **Deadline** | Special | Chases you relentlessly and speeds up. Forces you to move. |
-| **Legacy Code** | Tank | Slow, lots of health, resistant. |
+| **Legacy Code** | Tank | Slow, lots of health, low damage. A wall you route around. |
 | **Ransomware** | Boss | Locks part of the screen; attacks in phases. |
+
+**Archetype balance rule.** An enemy's threat budget is spread across range,
+damage and health — it can't max all three:
+- **Ranged** = range + damage → **low health** (glass cannon).
+- **Bruiser** = melee + high damage → **medium health** (fighter).
+- **Tank** = high health → **low damage** (stamina wall).
+- **Filler** = low everything → arrives in numbers.
+
+**Difficulty scaling.** Waves ramp with *both* elapsed time and player level, and
+enemy health/damage scale with difficulty — so leveling fast doesn't let you
+out-grow the run. Paired with a steeper XP curve (each level costs more), the
+early game is punishing and survival is the achievement.
 
 ### Roadmap (documented as "this is how you add an enemy" examples)
 - **Merge Conflict** — splits into two when hit.
