@@ -63,13 +63,21 @@ func get_weapon(id: StringName) -> WeaponData:
 func get_upgrade(id: StringName) -> UpgradeData:
 	return upgrades.get(id)
 
-## All run cards (Layer A) currently unlocked, for the level-up draft pool.
+## Run cards (Layer A) available for the level-up draft, AFTER gating.
+## A card is excluded if it requires an unlock the player hasn't bought in the
+## shop (tier 0). Base passives/weapon-stat cards have no requirement and are
+## always available. This is the card half of the upgrade gating rule.
 func get_run_cards() -> Array[UpgradeData]:
 	var pool: Array[UpgradeData] = []
 	for u in upgrades.values():
-		if u is UpgradeData and u.is_run_card():
+		if u is UpgradeData and u.is_run_card() and _is_card_unlocked(u):
 			pool.append(u)
 	return pool
+
+func _is_card_unlocked(card: UpgradeData) -> bool:
+	if card.requires_unlock == &"":
+		return true
+	return MetaProgress.get_permanent_level(card.requires_unlock) >= 1
 
 ## All permanent upgrades (Layer B), for the meta shop.
 func get_permanent_upgrades() -> Array[UpgradeData]:

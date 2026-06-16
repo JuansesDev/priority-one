@@ -77,7 +77,15 @@ Defined in `project.godot`:
 - Weapon patterns `ORBIT`, `TARGET`, `BOUNCE`, `AREA` fall back to `NEAREST`
   (`weapon_system.gd::_fire()`).
 - Boss phases for Ransomware are a stub (`enemy.gd::_boss_phase()`).
-- A main menu + character select + meta shop scene (currently the game boots
-  straight into a run with the Sysadmin).
+- Weapon "starting level from permanent tier" seeding (the second half of the
+  upgrade gating rule) — the card-pool gating via `requires_unlock` is done;
+  seeding a run's starting weapon count from the shop tier is still pending.
+
+### Menu flow (implemented)
+
+`main_menu.tscn` is the entry scene → `character_select.tscn` (pick an unlocked
+character, sets `RunState.character_id`) → `main.tscn` (the run). The shop
+(`shop.tscn`) spends `MetaProgress.currency` on permanent upgrades. Game over
+offers Retry (reload) or Main menu.
 
 These are intentionally left as clearly-marked `TODO(contributors)` anchors.

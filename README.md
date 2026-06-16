@@ -22,7 +22,8 @@ not editing the engine.
 
 1. Install Godot 4.3 or newer (standard build, no C# needed).
 2. Open `project.godot` in the Godot editor.
-3. Press **F5** (or the Play button). The main scene is `scenes/game/main.tscn`.
+3. Press **F5** (or the Play button). The game boots into the main menu
+   (`scenes/ui/main_menu.tscn`) → Play → pick a character → run.
 
 **Controls:** drag anywhere on screen to steer (virtual joystick). On desktop
 you can also use **WASD**. Everything else — aiming, firing, passives — is

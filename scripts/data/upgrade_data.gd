@@ -46,6 +46,13 @@ enum Effect {
 ## UNLOCK_CHARACTER, UNLOCK_CARD).
 @export var value_id: StringName = &""
 
+## GATING (run cards only): id of a PERMANENT upgrade that must be owned
+## (tier >= 1) for this card to appear in the level-up draft. Empty = always
+## available. This is how the shop unlocks gate the card pool: locked content
+## (e.g. a new weapon) only shows up once you've bought its unlock.
+## Base passives/weapon-stat cards leave this empty. See the upgrade gating rule.
+@export var requires_unlock: StringName = &""
+
 ## Permanent upgrades: cost in currency. Run cards: ignored.
 @export var cost: int = 0
 

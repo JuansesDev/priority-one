@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="P1: Priority One"
 config/description="Casual mobile survivor set in the everyday chaos of IT/support. Open source, MIT, data-driven and moddable."
-run/main_scene="res://scenes/game/main.tscn"
+run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
