@@ -46,16 +46,22 @@ func _make_row(upgrade: UpgradeData) -> Control:
 
 	var info := VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	info.add_theme_constant_override("separation", 4)
 	var title := Label.new()
+	title.add_theme_font_size_override("font_size", 30)
 	var desc := Label.new()
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc.add_theme_font_size_override("font_size", 21)
+	desc.add_theme_color_override("font_color", Color(0.58, 0.63, 0.72))
 	desc.text = upgrade.description
 	info.add_child(title)
 	info.add_child(desc)
 	hbox.add_child(info)
 
 	var buy := Button.new()
-	buy.custom_minimum_size = Vector2(150, 0)
+	buy.custom_minimum_size = Vector2(160, 0)
+	buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hbox.add_child(buy)
 
 	# Buying emits currency_changed, which refreshes every row (incl. this one).

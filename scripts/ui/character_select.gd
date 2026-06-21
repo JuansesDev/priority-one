@@ -22,8 +22,9 @@ func _populate() -> void:
 func _make_card(character: CharacterData) -> Button:
 	var unlocked := MetaProgress.is_character_unlocked(character.id)
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(200, 240)
+	b.custom_minimum_size = Vector2(220, 260)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.add_theme_font_size_override("font_size", 20)
 	var weapon := ContentRegistry.get_weapon(character.starting_weapon_id)
 	var weapon_name := weapon.display_name if weapon != null else "—"
 	if unlocked:

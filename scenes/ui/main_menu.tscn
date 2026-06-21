@@ -27,10 +27,13 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="Title" type="Label" parent="Menu"]
+theme_override_font_sizes/font_size = 52
 text = "P1: PRIORITY ONE"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Menu"]
+theme_override_colors/font_color = Color(0.55, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 22
 text = "Player 1 — a survivor for the on-call"
 horizontal_alignment = 1
 
@@ -38,6 +41,8 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 20)
 
 [node name="CurrencyLabel" type="Label" parent="Menu"]
+theme_override_colors/font_color = Color(0.216, 0.835, 0.494, 1)
+theme_override_font_sizes/font_size = 30
 text = "Coins: 0"
 horizontal_alignment = 1
 

@@ -15,9 +15,10 @@ anchor_bottom = 1.0
 color = Color(0.09, 0.1, 0.13, 1)
 
 [node name="Title" type="Label" parent="."]
+theme_override_font_sizes/font_size = 40
 anchor_right = 1.0
 offset_top = 40.0
-offset_bottom = 90.0
+offset_bottom = 96.0
 text = "Choose your operator"
 horizontal_alignment = 1
 

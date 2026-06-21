@@ -17,6 +17,7 @@ func _make_button(card: UpgradeData) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(180, 240)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.add_theme_font_size_override("font_size", 22)
 	b.text = "%s\n\n%s" % [card.display_name, card.description]
 	b.pressed.connect(func(): card_chosen.emit(card))
 	return b
