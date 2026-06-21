@@ -12,48 +12,64 @@ script = ExtResource("1")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.09, 0.1, 0.13, 1)
+color = Color(0.047, 0.075, 0.133, 1)
 
-[node name="Menu" type="VBoxContainer" parent="."]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -260.0
-offset_right = 180.0
-offset_bottom = 260.0
-theme_override_constants/separation = 16
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="Center"]
+theme_type_variation = &"Card"
+
+[node name="Menu" type="VBoxContainer" parent="Center/Card"]
+custom_minimum_size = Vector2(380, 0)
+theme_override_constants/separation = 14
 alignment = 1
 
-[node name="Title" type="Label" parent="Menu"]
-theme_override_font_sizes/font_size = 52
+[node name="Tag" type="Label" parent="Center/Card/Menu"]
+theme_override_colors/font_color = Color(1, 0.69, 0.125, 1)
+theme_override_font_sizes/font_size = 18
+text = "INCIDENT / SURVIVOR"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Center/Card/Menu"]
+theme_override_font_sizes/font_size = 54
 text = "P1: PRIORITY ONE"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Menu"]
-theme_override_colors/font_color = Color(0.55, 0.6, 0.7, 1)
+[node name="AccentLine" type="ColorRect" parent="Center/Card/Menu"]
+custom_minimum_size = Vector2(120, 4)
+size_flags_horizontal = 4
+color = Color(0.31, 0.486, 1, 1)
+
+[node name="Subtitle" type="Label" parent="Center/Card/Menu"]
+theme_override_colors/font_color = Color(0.541, 0.588, 0.678, 1)
 theme_override_font_sizes/font_size = 22
 text = "Player 1 — a survivor for the on-call"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="Menu"]
-custom_minimum_size = Vector2(0, 20)
+[node name="Spacer1" type="Control" parent="Center/Card/Menu"]
+custom_minimum_size = Vector2(0, 10)
 
-[node name="CurrencyLabel" type="Label" parent="Menu"]
-theme_override_colors/font_color = Color(0.216, 0.835, 0.494, 1)
-theme_override_font_sizes/font_size = 30
+[node name="CurrencyLabel" type="Label" parent="Center/Card/Menu"]
+theme_override_colors/font_color = Color(1, 0.69, 0.125, 1)
+theme_override_font_sizes/font_size = 28
 text = "Coins: 0"
 horizontal_alignment = 1
 
-[node name="PlayButton" type="Button" parent="Menu"]
-custom_minimum_size = Vector2(0, 48)
+[node name="Spacer2" type="Control" parent="Center/Card/Menu"]
+custom_minimum_size = Vector2(0, 8)
+
+[node name="PlayButton" type="Button" parent="Center/Card/Menu"]
+custom_minimum_size = Vector2(0, 54)
+theme_type_variation = &"PrimaryButton"
 text = "Play"
 
-[node name="ShopButton" type="Button" parent="Menu"]
-custom_minimum_size = Vector2(0, 48)
+[node name="ShopButton" type="Button" parent="Center/Card/Menu"]
+custom_minimum_size = Vector2(0, 50)
 text = "Shop"
 
-[node name="QuitButton" type="Button" parent="Menu"]
-custom_minimum_size = Vector2(0, 48)
+[node name="QuitButton" type="Button" parent="Center/Card/Menu"]
+custom_minimum_size = Vector2(0, 50)
 text = "Quit"

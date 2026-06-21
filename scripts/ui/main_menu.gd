@@ -5,10 +5,10 @@ extends Control
 const CHARACTER_SELECT := "res://scenes/ui/character_select.tscn"
 const SHOP := "res://scenes/ui/shop.tscn"
 
-@onready var currency_label: Label = $Menu/CurrencyLabel
-@onready var play_button: Button = $Menu/PlayButton
-@onready var shop_button: Button = $Menu/ShopButton
-@onready var quit_button: Button = $Menu/QuitButton
+@onready var currency_label: Label = $Center/Card/Menu/CurrencyLabel
+@onready var play_button: Button = $Center/Card/Menu/PlayButton
+@onready var shop_button: Button = $Center/Card/Menu/ShopButton
+@onready var quit_button: Button = $Center/Card/Menu/QuitButton
 
 func _ready() -> void:
 	# Coming back from a paused run, make sure the tree runs again.

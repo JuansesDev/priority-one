@@ -145,6 +145,8 @@ text = "You went down."
 horizontal_alignment = 1
 
 [node name="RetryButton" type="Button" parent="UI/GameOverPanel/Panel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+theme_type_variation = &"PrimaryButton"
 text = "One more run"
 
 [node name="MenuButton" type="Button" parent="UI/GameOverPanel/Panel/VBox"]

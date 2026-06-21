@@ -62,6 +62,7 @@ func _make_row(upgrade: UpgradeData) -> Control:
 	var buy := Button.new()
 	buy.custom_minimum_size = Vector2(160, 0)
 	buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	buy.theme_type_variation = &"PrimaryButton"
 	hbox.add_child(buy)
 
 	# Buying emits currency_changed, which refreshes every row (incl. this one).

@@ -74,4 +74,4 @@ move_right={
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="mobile"
-environment/defaults/default_clear_color=Color(0.09, 0.1, 0.13, 1)
+environment/defaults/default_clear_color=Color(0.047, 0.075, 0.133, 1)
