@@ -8,7 +8,7 @@ extends Control
 
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 
-@onready var currency_label: Label = $Header/CurrencyLabel
+@onready var currency_label: Label = $TopBar/Row/CurrencyLabel
 @onready var list: Container = $Scroll/List
 @onready var back_button: Button = $BackButton
 
