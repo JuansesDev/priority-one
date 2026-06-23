@@ -82,3 +82,8 @@ to get started. Good first contributions:
 - A new character (e.g. **Junior Dev**, **Help Desk** — documented as templates).
 
 All code contributions are MIT-licensed.
+
+## Contact
+
+Questions, ideas or want to collaborate? Open an issue, or reach out at
+**contact@juanses.dev**.
